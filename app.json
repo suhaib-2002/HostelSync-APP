@@ -1,25 +1,70 @@
 {
   "expo": {
-    "name": "hostelsync-temp",
-    "slug": "hostelsync-temp",
+    "name": "HostelSync",
+    "slug": "hostelsync",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "hostelsync",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0D9488"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hostelsync.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "HostelSync needs camera access to take photos for your profile and listings.",
+        "NSPhotoLibraryUsageDescription": "HostelSync needs photo access to upload your profile photo and listing images.",
+        "NSLocationWhenInUseUsageDescription": "HostelSync uses your location to show nearby rooms and for SOS emergency sharing with trusted contacts."
+      }
     },
     "android": {
+      "package": "com.hostelsync.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#0D9488",
+        "foregroundImage": "./assets/adaptive-icon.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
     },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use your camera."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location for SOS and nearby rooms."
+        }
+      ],
+      "expo-image",
+      "expo-secure-store",
+      "expo-splash-screen"
+    ],
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": ""
+      }
     }
   }
 }

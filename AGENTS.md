@@ -1,41 +1,67 @@
-This is an Expo/React Native mobile application. Prioritize mobile-first patterns, performance, and cross-platform compatibility.
+# AGENTS.md — HostelSync
 
-## Expo has changed — do not trust your training data
-
-Expo ships breaking changes every SDK release. APIs you remember are likely renamed, moved, or removed. Before writing any code that touches an Expo, EAS, or React Native API:
-
-1. Read the major version of the `expo` package in `package.json`.
-2. Fetch the matching versioned docs: `https://docs.expo.dev/versions/v<major>.0.0/`
-3. For anything else, fetch https://docs.expo.dev/llms.txt — an index of all Expo docs with corrections to common LLM misconceptions. Follow its links to the specific page you need; never answer from memory.
+Project-specific guidance for coding agents working in this repository.
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+| Task | Command |
+|------|---------|
+| Install deps | `npm install` (Node 24, PowerShell execution policy blocks `npm`/`npx`; use `npm.cmd`/`npx.cmd`) |
+| Start dev server | `npm run start` (or `npx.cmd expo start`) |
+| Android | `npm run android` |
+| iOS | `npm run ios` |
+| Type check | `npm run typecheck` (`tsc --noEmit`) |
+| Lint | `npm run lint` (`expo lint`) |
 
-```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+After installing new native modules, always use `npx.cmd expo install <pkg>` so
+Expo picks an SDK-58-compatible version. Do not pin native module versions by
+hand. If `ERESOLVE` peer conflicts appear, fix the root dependency (e.g. align
+`react`/`react-dom`/`@types/react`) rather than reaching for `--legacy-peer-deps`.
+
+## Architecture
+
+- **Framework:** Expo SDK 58 + Expo Router (file-based routing), TypeScript strict.
+- **State:** Redux Toolkit. Slices live in `src/store/slices/`.
+- **Forms:** react-hook-form + zod.
+- **HTTP:** Axios with a token interceptor in `src/services/`.
+- **i18n:** i18next (English + Urdu) in `src/i18n/`.
+- **Path alias:** `@/*` → `src/*` (plus per-area aliases). Configured in `tsconfig.json`.
+
+### Folder layout
+
+```
+app/                      Expo Router routes (every file = a route)
+  (auth)/                 Auth flow (splash, welcome, signup, OTP, login, forgot)
+  (setup)/                Student verification + profile wizard
+  owner-setup/            Owner verification + setup
+  (student)/(tabs)/       Student tabs: matches, rooms, chat, profile, living
+  (student)/              Student stack screens (filters, detail, safety, settings)
+  (owner)/(tabs)/         Owner tabs: home, listings, requests, chat, profile
+  (owner)/                Owner stack screens
+  living/                 Living-together feature (stretch)
+src/
+  components/{ui,matching,rooms,chat,owner,safety}   Reusable components
+  theme/                  Design tokens (colors, spacing, typography, shadows)
+  services/               Axios clients + API modules
+  store/slices/           Redux slices
+  mock/                   Mock data + mock API
+  types/                  Domain types
+  utils/                  Helpers
+  i18n/                   Translations + i18next config
+  hooks/                  Custom hooks
+  constants/              App-wide constants
 ```
 
-Run lint and typecheck before declaring any task done.
+## Conventions
 
-## Navigation & Routing
+- Use the design tokens from `src/theme` (never hardcode colours/sizes).
+- Components live under `src/components/<area>/`; one component per folder with
+  `index.tsx` + styles via `StyleSheet.create` or token objects.
+- SOS / danger red (`#DC2626`) is reserved strictly for SOS and destructive
+  actions. Do not reuse it for generic warnings.
+- Keep all screens presentable: every screen needs loading, empty, and error states.
+- Do not commit secrets. Never hardcode API base URLs; read from `expo-constants` / env.
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+## Status
 
-## Building with EAS
-
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
-Docs: https://docs.expo.dev/eas/index.md
-
-## Rules
-
-- If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+Step 0 (scaffold) complete. Android bundle verified compiling via Metro.
