@@ -1,5 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
+import type { VerificationStatus } from '@/types';
+
 export type Role = 'student' | 'owner';
 export type SessionStatus = 'guest' | 'authenticated';
 
@@ -11,6 +13,8 @@ export interface AuthState {
   /** Owner finished owner setup + verification basics. */
   setupComplete: boolean;
   userName: string;
+  /** Set only by an administrator (or the demo buttons in mock mode). */
+  verification: VerificationStatus;
 }
 
 const initialState: AuthState = {
@@ -19,6 +23,7 @@ const initialState: AuthState = {
   profileComplete: false,
   setupComplete: false,
   userName: '',
+  verification: 'not_submitted',
 };
 
 const authSlice = createSlice({

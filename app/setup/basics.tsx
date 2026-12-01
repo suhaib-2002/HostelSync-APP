@@ -7,6 +7,7 @@ import { GENDER_OPTIONS } from '@/constants/options';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { updateDraft } from '@/store/slices/setupSlice';
 import type { Gender } from '@/types';
+import { setViewerGender } from '@/services/viewer';
 
 export default function Basics() {
   const dispatch = useAppDispatch();
@@ -65,7 +66,10 @@ export default function Basics() {
         <AppText variant="label" style={styles.label}>
           Gender
         </AppText>
-        <ChipGroup options={GENDER_OPTIONS} value={gender} onChange={setGender} />
+        <ChipGroup options={GENDER_OPTIONS} value={gender} onChange={(value: Gender) => {
+            setGender(value);
+            setViewerGender(value);
+          }} />
       </View>
 
       <Input label="Department" placeholder="e.g. Computer Science" value={department} onChangeText={setDepartment} />

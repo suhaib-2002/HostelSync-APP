@@ -13,7 +13,10 @@ import {
   EmptyState,
   Skeleton,
 } from '@/components/ui';
-import { ScoreBadge, VerifiedBadge } from '@/components/matching';
+import { ScoreBadge, VerifiedBadge, LifestyleGraph, VerificationLock } from '@/components/matching';
+import { fetchMyProfile } from '@/store/slices/profileSlice';
+import { useConnectedIds } from '@/hooks/use-connection';
+import { displayName } from '@/utils/privacy';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchMatches } from '@/store/slices/matchesSlice';
 import { useTheme } from '@/hooks/use-theme';
@@ -34,9 +37,23 @@ export default function MatchDetail() {
   const status = useAppSelector((s) => s.matches.status);
   const match = useAppSelector((s) => s.matches.items.find((m) => m.id === id));
 
+  const me = useAppSelector((s) => s.profile.me);
+  const verification = useAppSelector((s) => s.auth.verification);
+  const connected = useConnectedIds();
+
   useEffect(() => {
     dispatch(fetchMatches());
+    dispatch(fetchMyProfile());
   }, [dispatch]);
+
+  if (verification !== 'approved') {
+    return (
+      <SafeAreaView style={[styles.safe, { backgroundColor: theme.colors.background }]} edges={['top']}>
+        <ScreenHeader title="Match" onBack={() => router.back()} />
+        <VerificationLock status={verification} />
+      </SafeAreaView>
+    );
+  }
 
   if (!match) {
     return (
@@ -54,6 +71,9 @@ export default function MatchDetail() {
     );
   }
 
+  const isConnected = connected.has(match.student.id);
+  const name = displayName(match.student.fullName, isConnected);
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.colors.background }]} edges={['top']}>
       <ScreenHeader title="Match detail" onBack={() => router.back()} />
@@ -61,15 +81,17 @@ export default function MatchDetail() {
         <Card>
           <View style={styles.topRow}>
             <Avatar
-              uri={match.student.avatarUrl ? { uri: match.student.avatarUrl } : undefined}
-              name={match.student.fullName}
+              uri={
+                isConnected && match.student.avatarUrl ? { uri: match.student.avatarUrl } : undefined
+              }
+              name={name}
               sizePreset="lg"
               verified={match.verified}
             />
             <View style={styles.identity}>
               <View style={styles.nameRow}>
                 <AppText variant="h3">
-                  {match.student.fullName}
+                  {name}
                   {match.student.age ? `, ${match.student.age}` : ''}
                 </AppText>
                 {match.verified ? <VerifiedBadge compact /> : null}
@@ -82,6 +104,14 @@ export default function MatchDetail() {
             <ScoreBadge score={match.score} size="lg" />
           </View>
         </Card>
+
+        {me ? (
+          <LifestyleGraph
+            mine={me.lifestyle}
+            theirs={match.student.lifestyle}
+            theirName={name.split(' ')[0] ?? name}
+          />
+        ) : null}
 
         <AppText variant="h3">Why you match</AppText>
         <Card padded={false} style={styles.card}>
@@ -156,10 +186,10 @@ const styles = StyleSheet.create({
   nameRow: { flexDirection: 'row', alignItems: 'center' },
   card: { overflow: 'hidden' },
   reasonRow: { flexDirection: 'row', alignItems: 'flex-start', padding: 14 },
-  divider: { borderTopWidth: 1, borderTopColor: '#E2E8F0' },
+  divider: { borderTopWidth: 1, borderTopColor: '#E1E3F0' },
   reasonText: { flex: 1, marginLeft: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  privacy: { backgroundColor: '#F1F5F9' },
+  privacy: { backgroundColor: '#ECEDF6' },
   privacyRow: { flexDirection: 'row', alignItems: 'flex-start' },
   privacyText: { flex: 1, marginLeft: 8 },
 });

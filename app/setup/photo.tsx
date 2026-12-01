@@ -29,7 +29,7 @@ export default function Photo() {
       dispatch(updateDraft(payload));
       await profileApi.updateStudentProfile('s1', payload);
       dispatch(setSession({ profileComplete: true }));
-      router.replace('/matches');
+      router.replace('/home');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not save profile');
     } finally {

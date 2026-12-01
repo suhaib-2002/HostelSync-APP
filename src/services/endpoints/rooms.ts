@@ -1,13 +1,15 @@
 import { USE_MOCK } from '../config';
 import { apiClient } from '../apiClient';
 import { delay } from '../utils';
+import { getViewerGender } from '../viewer';
 import { mockRooms } from '@/mock';
 import type { Room, RoomFilters, BedRequest } from '@/types';
 
 export async function getRooms(filters?: Partial<RoomFilters>): Promise<Room[]> {
   if (USE_MOCK) {
     await delay();
-    let list = mockRooms;
+    const other = getViewerGender() === 'female' ? 'boys' : 'girls';
+    let list = mockRooms.filter((r) => r.hostelType !== other);
     if (filters?.city) list = list.filter((r) => r.city === filters.city);
     if (filters?.area) list = list.filter((r) => r.area === filters.area);
     if (typeof filters?.rentMax === 'number') {

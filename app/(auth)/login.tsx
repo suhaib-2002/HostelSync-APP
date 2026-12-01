@@ -35,6 +35,7 @@ export default function Login() {
           profileComplete: info.profileComplete,
           setupComplete: info.setupComplete,
           userName: info.userName,
+          verification: info.verification,
         }),
       );
       router.replace(routeAfterAuth(info));

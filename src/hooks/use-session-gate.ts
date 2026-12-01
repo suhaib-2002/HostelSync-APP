@@ -5,7 +5,7 @@ import { useAppSelector } from '@/store/hooks';
  * far they got through setup. Mirrors the redirect rules in the plan:
  *   guest                     -> welcome
  *   student, profile incomplete -> upload ID
- *   student, ready            -> matches
+ *   student, ready            -> home
  *   owner, setup incomplete   -> owner basics
  *   owner, ready              -> owner home
  */
@@ -15,7 +15,7 @@ export function useSessionGate(): string {
   if (auth.status !== 'authenticated') return '/welcome';
 
   if (auth.role === 'student') {
-    return auth.profileComplete ? '/matches' : '/setup/upload-id';
+    return auth.profileComplete ? '/home' : '/setup/upload-id';
   }
 
   if (auth.role === 'owner') {

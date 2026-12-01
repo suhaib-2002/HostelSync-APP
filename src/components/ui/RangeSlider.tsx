@@ -120,7 +120,7 @@ export function RangeSlider({
                 {
                   backgroundColor: theme.colors.surface,
                   borderColor: theme.colors.primary,
-                  boxShadow: '0px 2px 6px 0px rgba(15, 23, 42, 0.18)',
+                  boxShadow: '0px 2px 6px 0px rgba(33, 28, 84, 0.14)',
                 },
                 thumbStyle,
               ]}

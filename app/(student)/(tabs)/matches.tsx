@@ -4,7 +4,9 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenHeader, AppText, Card, Button, EmptyState, Skeleton } from '@/components/ui';
-import { MatchCard } from '@/components/matching';
+import { MatchCard, VerificationLock } from '@/components/matching';
+import { useConnectedIds } from '@/hooks/use-connection';
+import { displayName } from '@/utils/privacy';
 import { SOSShieldButton } from '@/components/safety';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchMatches } from '@/store/slices/matchesSlice';
@@ -18,6 +20,8 @@ export default function MatchesTab() {
   const { items, status } = useAppSelector((s) => s.matches);
   const matchFilters = useAppSelector((s) => s.filters.match);
   const contacts = useAppSelector((s) => s.safety.contacts);
+  const verification = useAppSelector((s) => s.auth.verification);
+  const connected = useConnectedIds();
 
   useEffect(() => {
     dispatch(fetchMatches(matchFilters));
@@ -50,6 +54,15 @@ export default function MatchesTab() {
       ) : null}
     </View>
   );
+
+  if (verification !== 'approved') {
+    return (
+      <SafeAreaView style={[styles.safe, { backgroundColor: theme.colors.background }]} edges={['top']}>
+        <ScreenHeader title="Matches" right={<SOSShieldButton onPress={() => router.push('/safety/sos')} />} />
+        <VerificationLock status={verification} />
+      </SafeAreaView>
+    );
+  }
 
   if (status === 'loading' && items.length === 0) {
     return (
@@ -105,9 +118,13 @@ export default function MatchesTab() {
         }
         renderItem={({ item }: { item: Match }) => (
           <MatchCard
-            name={item.student.fullName}
+            name={displayName(item.student.fullName, connected.has(item.student.id))}
             age={item.student.age}
-            photo={item.student.avatarUrl ? { uri: item.student.avatarUrl } : undefined}
+            photo={
+              connected.has(item.student.id) && item.student.avatarUrl
+                ? { uri: item.student.avatarUrl }
+                : undefined
+            }
             score={item.score}
             verified={item.verified}
             headline={item.student.department}

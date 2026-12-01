@@ -3,7 +3,7 @@ import { View, FlatList, StyleSheet, Pressable } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import MapView, { Marker } from 'react-native-maps';
+import { MapView, Marker } from '@/components/maps';
 import { ScreenHeader, SegmentedControl, EmptyState, Skeleton, Button } from '@/components/ui';
 import { RoomCard, ComboRoomCard } from '@/components/rooms';
 import { SOSShieldButton } from '@/components/safety';
@@ -228,6 +228,6 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: 'center',
     justifyContent: 'center',
-    boxShadow: '0px 2px 6px 0px rgba(15, 23, 42, 0.18)',
+    boxShadow: '0px 2px 6px 0px rgba(33, 28, 84, 0.14)',
   },
 });

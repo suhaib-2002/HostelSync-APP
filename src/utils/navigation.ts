@@ -8,7 +8,7 @@ export interface AuthLike {
 
 /** Where to send a user right after a successful login/signup. */
 export function routeAfterAuth(info: AuthLike): string {
-  if (info.role === 'student') return info.profileComplete ? '/matches' : '/setup/upload-id';
+  if (info.role === 'student') return info.profileComplete ? '/home' : '/setup/upload-id';
   if (info.role === 'owner') return info.setupComplete ? '/owner/home' : '/owner-setup/basics';
   return '/welcome';
 }

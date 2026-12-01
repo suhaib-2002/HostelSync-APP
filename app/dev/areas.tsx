@@ -29,7 +29,7 @@ const presets: Preset[] = [
   {
     label: 'Student — ready',
     description: 'Starts at student tabs (Matches)',
-    path: '/matches',
+    path: '/home',
     session: { status: 'authenticated', role: 'student' as Role, profileComplete: true },
   },
   {

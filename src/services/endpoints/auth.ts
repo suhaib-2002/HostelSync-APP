@@ -2,7 +2,7 @@ import { USE_MOCK } from '../config';
 import { apiClient } from '../apiClient';
 import { delay } from '../utils';
 import { saveToken, clearToken } from '../tokenStorage';
-import type { Role } from '@/types';
+import type { Role, VerificationStatus } from '@/types';
 
 export interface LoginPayload {
   email: string;
@@ -22,6 +22,7 @@ export interface SessionInfo {
   profileComplete: boolean;
   setupComplete: boolean;
   userName: string;
+  verification: VerificationStatus;
 }
 
 export interface AuthResult extends SessionInfo {
@@ -36,13 +37,14 @@ const mockSession: AuthResult = {
   profileComplete: true,
   setupComplete: true,
   userName: 'Ayesha Khan',
+  verification: 'approved',
 };
 
 export async function login(payload: LoginPayload): Promise<AuthResult> {
   if (USE_MOCK) {
     await delay();
     await saveToken(MOCK_TOKEN);
-    return { ...mockSession, userName: payload.email.split('@')[0] || mockSession.userName };
+    return mockSession;
   }
   const { data } = await apiClient.post<AuthResult>('/auth/login', payload);
   await saveToken(data.token);
@@ -59,6 +61,7 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
       profileComplete: false,
       setupComplete: false,
       userName: payload.fullName,
+      verification: 'not_submitted',
     };
   }
   const { data } = await apiClient.post<AuthResult>('/auth/signup', payload);

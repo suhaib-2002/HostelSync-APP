@@ -34,13 +34,13 @@ export function EmptyState({
           styles.iconWrap,
           {
             backgroundColor: isError ? theme.colors.dangerSoft : theme.colors.primarySoft,
-            borderRadius: theme.radius.round,
-            width: 80,
-            height: 80,
+            borderRadius: theme.radius.lg,
+            width: 64,
+            height: 64,
           },
         ]}
       >
-        <Ionicons name={icon} size={36} color={iconColor} />
+        <Ionicons name={icon} size={28} color={iconColor} />
       </View>
 
       <AppText variant="h3" align="center" style={styles.title}>

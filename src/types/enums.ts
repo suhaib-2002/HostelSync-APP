@@ -2,7 +2,7 @@ export type Role = 'student' | 'owner';
 
 export type VerificationStatus = 'not_submitted' | 'pending' | 'approved' | 'rejected';
 
-export type Gender = 'male' | 'female' | 'other';
+export type Gender = 'male' | 'female';
 
 export type StudyStyle = 'quiet' | 'group' | 'night' | 'day';
 export type Cleanliness = 'veryTidy' | 'moderatelyTidy' | 'relaxed';

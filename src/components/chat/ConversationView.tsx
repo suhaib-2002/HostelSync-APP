@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     paddingVertical: 4,
-    boxShadow: '0px 8px 24px -4px rgba(15, 23, 42, 0.18)',
+    boxShadow: '0px 8px 24px -4px rgba(33, 28, 84, 0.14)',
   },
   menuItem: {
     flexDirection: 'row',
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: '#ECEDF6',
   },
   sendBtn: { padding: 6 },
 });

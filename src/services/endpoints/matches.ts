@@ -1,6 +1,7 @@
 import { USE_MOCK } from '../config';
 import { apiClient } from '../apiClient';
 import { delay } from '../utils';
+import { getViewerGender } from '../viewer';
 import { mockMatches } from '@/mock';
 import type { Match, MatchFilters, ConnectRequest } from '@/types';
 
@@ -8,7 +9,8 @@ export async function getMatches(filters?: Partial<MatchFilters>): Promise<Match
   if (USE_MOCK) {
     await delay();
     const min = filters?.minScore;
-    return typeof min === 'number' ? mockMatches.filter((m) => m.score >= min) : mockMatches;
+    const mine = mockMatches.filter((m) => m.student.gender === getViewerGender());
+    return typeof min === 'number' ? mine.filter((m) => m.score >= min) : mine;
   }
   const { data } = await apiClient.get<Match[]>('/matches', { params: filters });
   return data;
@@ -17,7 +19,7 @@ export async function getMatches(filters?: Partial<MatchFilters>): Promise<Match
 export async function getMatchById(id: string): Promise<Match | undefined> {
   if (USE_MOCK) {
     await delay();
-    return mockMatches.find((m) => m.id === id);
+    return mockMatches.find((m) => m.id === id && m.student.gender === getViewerGender());
   }
   const { data } = await apiClient.get<Match>(`/matches/${id}`);
   return data;

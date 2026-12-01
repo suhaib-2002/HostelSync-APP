@@ -1,8 +1,8 @@
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
-import MapView, { Marker } from 'react-native-maps';
+import { MapView, Marker } from '@/components/maps';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ScreenHeader, AppText, Card, Button, EmptyState } from '@/components/ui';
+import { ScreenHeader, AppText, Card, Button, EmptyState, useToast } from '@/components/ui';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { resolveSos } from '@/store/slices/safetySlice';
 import { useTheme } from '@/hooks/use-theme';
@@ -13,8 +13,16 @@ export default function SosActive() {
   const sos = useAppSelector((s) => s.safety.sos);
   const contacts = useAppSelector((s) => s.safety.contacts);
 
+  const toast = useToast();
+
   const resolve = async () => {
-    if (sos) await dispatch(resolveSos(sos.id));
+    if (sos) {
+      const result = await dispatch(resolveSos(sos.id));
+      if (!resolveSos.fulfilled.match(result)) {
+        toast.showToast('Could not end the alert. Your contacts still see it. Try again.', 'error');
+        return;
+      }
+    }
     router.replace('/safety');
   };
 

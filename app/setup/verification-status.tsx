@@ -3,29 +3,34 @@ import { router } from 'expo-router';
 import { FormScreen } from '@/components/layouts/FormScreen';
 import { AppText, Button, Card, StatusTimeline, type TimelineStep } from '@/components/ui';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { fetchMyProfile } from '@/store/slices/profileSlice';
-import type { VerificationStatus } from '@/types';
+import { setSession } from '@/store/slices/authSlice';
+import { authApi, USE_MOCK } from '@/services';
 
 export default function VerificationStatusScreen() {
   const dispatch = useAppDispatch();
-  const status = (useAppSelector((s) => s.profile.me?.verification) ??
-    'pending') as VerificationStatus;
+  const status = useAppSelector((s) => s.auth.verification);
+  const profileComplete = useAppSelector((s) => s.auth.profileComplete);
 
+  // With a real backend, ask the server whether an administrator has decided.
   useEffect(() => {
-    dispatch(fetchMyProfile());
+    if (USE_MOCK) return;
+    authApi
+      .getSession()
+      .then((info) => dispatch(setSession({ verification: info.verification })))
+      .catch(() => undefined);
   }, [dispatch]);
 
   const steps: TimelineStep[] = [
     {
       key: 'submitted',
       label: 'Submitted',
-      description: 'Student ID uploaded',
+      description: 'Student card uploaded',
       status: status === 'not_submitted' ? 'pending' : 'done',
     },
     {
       key: 'review',
-      label: 'Under review',
-      description: 'Usually 1–2 working days',
+      label: 'Admin review',
+      description: 'Only an administrator can approve you',
       status: status === 'pending' ? 'current' : status === 'not_submitted' ? 'pending' : 'done',
     },
     {
@@ -38,14 +43,15 @@ export default function VerificationStatusScreen() {
   return (
     <FormScreen
       title="Verification status"
-      subtitle="You can keep setting up while we review"
+      subtitle="Matching opens after approval"
       onBack={() => router.back()}
       footer={
         <Button
-          title="Continue to profile"
+          title="Continue"
           size="lg"
           fullWidth
-          onPress={() => router.replace('/setup/basics')}
+          disabled={status !== 'approved'}
+          onPress={() => router.replace(profileComplete ? '/home' : '/setup/basics')}
         />
       }
     >
@@ -53,22 +59,19 @@ export default function VerificationStatusScreen() {
         <StatusTimeline steps={steps} />
       </Card>
 
-      {status === 'pending' ? (
-        <AppText variant="bodySm" color="muted">
-          Verification is pending. You can finish your profile and start matching in the meantime.
-        </AppText>
-      ) : null}
-
       {status === 'rejected' ? (
         <>
           <AppText variant="bodySm" color="danger">
-            Your ID was rejected. Please re-upload a clearer image.
+            Your card was rejected. Please upload a clearer picture.
           </AppText>
-          <Button
-            title="Re-upload ID"
-            variant="outline"
-            onPress={() => router.replace('/setup/upload-id')}
-          />
+          <Button title="Upload again" variant="outline" onPress={() => router.replace('/setup/upload-id')} />
+        </>
+      ) : null}
+
+      {USE_MOCK && status === 'pending' ? (
+        <>
+          <Button title="Demo: admin approves" variant="outline" onPress={() => dispatch(setSession({ verification: 'approved' }))} />
+          <Button title="Demo: admin rejects" variant="ghost" onPress={() => dispatch(setSession({ verification: 'rejected' }))} />
         </>
       ) : null}
     </FormScreen>

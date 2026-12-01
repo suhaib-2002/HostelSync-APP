@@ -1,56 +1,66 @@
 /**
- * HostelSync Design Tokens
- *
- * A calm, friendly and trustworthy palette aimed at students, parents and
- * hostel owners. The accent colour (teal) communicates stability and safety;
- * amber is used sparingly for attention; red is reserved exclusively for SOS
- * and danger states so it always carries meaning.
+ * HostelSync design tokens. Deep indigo with an apricot accent, soft white
+ * cards on a lavender-grey ground. Red is reserved for SOS and destructive
+ * actions. Text colours are chosen to stay readable on their backgrounds.
  */
 
 export const colors = {
   // Brand
-  primary: '#0D9488',
-  primaryDark: '#0F766E',
-  primarySoft: '#CCFBF1',
-  accent: '#F59E0B',
-  accentSoft: '#FEF3C7',
+  primary: '#211C54',
+  primaryDark: '#16123C',
+  primarySoft: '#ECEBFF',
+  primaryMuted: '#C9C6F2',
+  accent: '#FFC46B',
+  accentDark: '#F2AE45',
+  accentSoft: '#FFF0D9',
 
   // Surfaces
-  background: '#F8FAFC',
+  background: '#F4F4FA',
   surface: '#FFFFFF',
-  surfaceAlt: '#F1F5F9',
-  surfaceSunken: '#E2E8F0',
+  surfaceAlt: '#ECEDF6',
+  surfaceSunken: '#E1E3F0',
 
   // Text
-  text: '#0F172A',
-  textMuted: '#64748B',
+  text: '#15162B',
+  textMuted: '#5B5E76',
   textOnPrimary: '#FFFFFF',
 
   // Lines
-  border: '#E2E8F0',
-  borderStrong: '#CBD5E1',
+  border: '#E1E3F0',
+  borderStrong: '#C6C9DE',
 
   // Feedback
-  success: '#16A34A',
-  successSoft: '#DCFCE7',
-  warning: '#D97706',
-  warningSoft: '#FEF3C7',
-  danger: '#DC2626',
-  dangerSoft: '#FEE2E2',
+  success: '#0B5F58',
+  successSoft: '#DDF5EF',
+  warning: '#8A4B08',
+  warningSoft: '#FFF0D9',
+  danger: '#C81E3A',
+  dangerDark: '#9C1130',
+  dangerSoft: '#FDE3E7',
 
-  // Match-score scale (>=80 green, 60-79 amber, <60 orange)
-  scoreHigh: '#16A34A', // >= 80
-  scoreHighSoft: '#DCFCE7',
-  scoreMid: '#F59E0B', // 60 - 79
-  scoreMidSoft: '#FEF3C7',
-  scoreLow: '#EA580C', // < 60
+  // Match-score scale (>=80, 60-79, <60); the number is always shown too
+  scoreHigh: '#0B5F58',
+  scoreHighSoft: '#DDF5EF',
+  scoreMid: '#8A4B08',
+  scoreMidSoft: '#FFF0D9',
+  scoreLow: '#9A3412',
   scoreLowSoft: '#FFEDD5',
 
   // Misc
   white: '#FFFFFF',
   black: '#000000',
-  overlay: 'rgba(15, 23, 42, 0.45)',
+  overlay: 'rgba(22, 18, 60, 0.45)',
   transparent: 'transparent',
+} as const;
+
+/** Font families, loaded in app/_layout.tsx. */
+export const fonts = {
+  regular: 'Manrope_500Medium',
+  medium: 'Manrope_600SemiBold',
+  semibold: 'Manrope_700Bold',
+  bold: 'Manrope_700Bold',
+  heavy: 'Manrope_800ExtraBold',
+  heading: 'Sora_700Bold',
 } as const;
 
 export type ColorToken = keyof typeof colors;
@@ -67,10 +77,10 @@ export const spacing = {
 
 export const radius = {
   none: 0,
-  sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 24,
+  sm: 10,
+  md: 16,
+  lg: 22,
+  xl: 28,
   pill: 999,
   round: 9999,
 } as const;
@@ -79,19 +89,19 @@ export const typography = {
   fontFamily: 'System',
   sizes: {
     xs: 12,
-    sm: 14,
-    base: 16,
-    lg: 20,
-    xl: 24,
-    '2xl': 32,
+    sm: 13,
+    base: 15,
+    lg: 17,
+    xl: 21,
+    '2xl': 28,
   },
   lineHeights: {
-    xs: 16,
-    sm: 20,
-    base: 24,
-    lg: 28,
-    xl: 32,
-    '2xl': 40,
+    xs: 17,
+    sm: 19,
+    base: 22,
+    lg: 24,
+    xl: 29,
+    '2xl': 36,
   },
   weights: {
     regular: '400',
@@ -105,15 +115,15 @@ export const typography = {
 export const shadows = {
   none: 'none',
   sm: {
-    boxShadow: '0px 1px 2px 0px rgba(15, 23, 42, 0.06)',
+    boxShadow: '0px 2px 8px 0px rgba(33, 28, 84, 0.05)',
     elevation: 1,
   } as const,
   md: {
-    boxShadow: '0px 4px 12px -2px rgba(15, 23, 42, 0.10)',
-    elevation: 3,
+    boxShadow: '0px 6px 20px 0px rgba(33, 28, 84, 0.07)',
+    elevation: 2,
   } as const,
   lg: {
-    boxShadow: '0px 12px 24px -4px rgba(15, 23, 42, 0.12)',
+    boxShadow: '0px 12px 28px -4px rgba(33, 28, 84, 0.14)',
     elevation: 6,
   } as const,
 };
@@ -129,6 +139,7 @@ export const minTouchTarget = 44;
 
 export const theme = {
   colors,
+  fonts,
   spacing,
   radius,
   typography,

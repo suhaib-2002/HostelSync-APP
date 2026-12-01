@@ -28,11 +28,11 @@ export interface ButtonProps extends Omit<PressableProps, 'children'> {
   onPress?: PressableProps['onPress'];
 }
 
-const heightMap: Record<ButtonSize, number> = { sm: 36, md: 48, lg: 56 };
+const heightMap: Record<ButtonSize, number> = { sm: 44, md: 50, lg: 54 };
 const textSizeMap: Record<ButtonSize, TextVariant> = {
   sm: 'bodySm',
-  md: 'body',
-  lg: 'h3',
+  md: 'bodySm',
+  lg: 'body',
 };
 
 export function Button({
@@ -59,13 +59,13 @@ export function Button({
       case 'secondary':
         return { bg: theme.colors.surfaceAlt, fg: theme.colors.text, border: theme.colors.border, pressed: theme.colors.surfaceSunken };
       case 'outline':
-        return { bg: theme.colors.transparent, fg: theme.colors.primary, border: theme.colors.primary, pressed: theme.colors.primarySoft };
+        return { bg: theme.colors.surface, fg: theme.colors.text, border: theme.colors.borderStrong, pressed: theme.colors.primarySoft };
       case 'ghost':
         return { bg: theme.colors.transparent, fg: theme.colors.text, border: theme.colors.transparent, pressed: theme.colors.surfaceAlt };
       case 'danger':
-        return { bg: theme.colors.danger, fg: theme.colors.textOnPrimary, border: theme.colors.danger, pressed: '#B91C1C' };
+        return { bg: theme.colors.danger, fg: theme.colors.textOnPrimary, border: theme.colors.danger, pressed: theme.colors.dangerDark };
       case 'accent':
-        return { bg: theme.colors.accent, fg: theme.colors.text, border: theme.colors.accent, pressed: '#D97706' };
+        return { bg: theme.colors.accent, fg: theme.colors.primary, border: theme.colors.accent, pressed: theme.colors.accentDark };
       default:
         return { bg: theme.colors.primary, fg: theme.colors.textOnPrimary, border: theme.colors.primary, pressed: theme.colors.primaryDark };
     }
@@ -95,7 +95,7 @@ export function Button({
         styles.base,
         {
           height: heightMap[size],
-          borderRadius: theme.radius.md,
+          borderRadius: 17,
           paddingHorizontal: size === 'sm' ? theme.spacing.md : theme.spacing.xl,
           backgroundColor: isDisabled ? theme.colors.surfaceSunken : palette.bg,
           borderWidth: variant === 'outline' || variant === 'secondary' ? 1 : 0,
@@ -115,7 +115,7 @@ export function Button({
           <AppText
             variant={textCfg}
             color="inverse"
-            weight="semibold"
+            weight="heavy"
             style={{
               color: contentColor,
               ...(iconPosition === 'right' ? styles.textRight : styles.textLeft),

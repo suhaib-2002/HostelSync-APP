@@ -114,7 +114,6 @@ export interface MatchFilters {
   budgetMin?: number;
   budgetMax?: number;
   area?: string;
-  sameGenderOnly?: boolean;
 }
 
 /* ------------------------------- Rooms ------------------------------ */

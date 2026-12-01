@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Redirect } from 'expo-router';
+import { Redirect, type Href } from 'expo-router';
 import { View, StyleSheet } from 'react-native';
-import { AppText } from '@/components/ui';
+import { BrandMark } from '@/components/layouts/BrandMark';
 import { useSessionGate } from '@/hooks/use-session-gate';
-import { useTheme } from '@/hooks/use-theme';
+import { theme } from '@/theme';
 
 /**
  * Splash (screen 01). Shows the brand briefly, then redirects to the correct
  * area based on the session (auth / student setup / owner setup / tabs).
  */
 export default function Index() {
-  const theme = useTheme();
   const target = useSessionGate();
   const [ready, setReady] = useState(false);
 
@@ -19,16 +18,11 @@ export default function Index() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (ready) return <Redirect href={target} />;
+  if (ready) return <Redirect href={target as Href} />;
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <AppText variant="h1" color="primary">
-        HostelSync
-      </AppText>
-      <AppText variant="bodySm" color="muted" style={styles.tagline}>
-        Find your people. Find your place.
-      </AppText>
+    <View style={styles.container}>
+      <BrandMark />
     </View>
   );
 }
@@ -38,8 +32,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  tagline: {
-    marginTop: 8,
+    backgroundColor: theme.colors.primary,
   },
 });

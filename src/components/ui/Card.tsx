@@ -42,8 +42,8 @@ export function Card({
     {
       backgroundColor: theme.colors.surface,
       borderRadius: theme.radius.lg,
-      borderWidth: 1,
-      borderColor: borderColor ?? theme.colors.border,
+      borderWidth: borderColor ? 2 : 0,
+      borderColor: borderColor ?? theme.colors.transparent,
       boxShadow,
       padding: padded ? theme.spacing.lg : 0,
     },

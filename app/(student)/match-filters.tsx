@@ -153,11 +153,6 @@ export default function MatchFiltersScreen() {
             value={filters.verifiedOnly}
             onChange={(v) => patch({ verifiedOnly: v })}
           />
-          <ToggleRow
-            label="Same gender only"
-            value={Boolean(filters.sameGenderOnly)}
-            onChange={(v) => patch({ sameGenderOnly: v })}
-          />
         </FilterSection>
 
         <FilterSection title="Budget" collapsible>

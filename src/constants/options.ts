@@ -24,7 +24,6 @@ export interface LabeledOption<T extends string> {
 export const GENDER_OPTIONS: LabeledOption<Gender>[] = [
   { value: 'female', label: 'Female' },
   { value: 'male', label: 'Male' },
-  { value: 'other', label: 'Other' },
 ];
 
 export const STUDY_STYLE_OPTIONS: LabeledOption<StudyStyle>[] = [

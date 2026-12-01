@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/hooks/use-theme';
@@ -37,14 +37,17 @@ export function ScreenHeader({
     <SafeAreaView edges={['top']} style={[styles.safe, containerStyle]}>
       <View style={styles.row}>
         {renderBack ? (
-          <Ionicons.Button
-            name="chevron-back"
-            size={24}
-            color={theme.colors.text}
-            onPress={onBack}
+          <Pressable
+            accessibilityRole="button"
             accessibilityLabel={backLabel ?? 'Go back'}
-            style={styles.backBtn}
-          />
+            onPress={onBack}
+            style={[
+              styles.backBtn,
+              { backgroundColor: theme.colors.surface, borderColor: theme.colors.border },
+            ]}
+          >
+            <Ionicons name="chevron-back" size={20} color={theme.colors.text} />
+          </Pressable>
         ) : null}
         <View style={styles.textCol}>
           <AppText variant={large ? 'h2' : 'h3'} numberOfLines={1}>
@@ -64,7 +67,7 @@ export function ScreenHeader({
 
 const styles = StyleSheet.create({
   safe: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'transparent',
   },
   row: {
     flexDirection: 'row',
@@ -74,9 +77,13 @@ const styles = StyleSheet.create({
     minHeight: 56,
   },
   backBtn: {
-    marginLeft: -8,
-    marginRight: 4,
-    padding: 4,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
   },
   textCol: { flex: 1 },
   subtitle: { marginTop: 2 },

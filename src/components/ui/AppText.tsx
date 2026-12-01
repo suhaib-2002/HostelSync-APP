@@ -68,7 +68,16 @@ export const AppText = forwardRef<AppTextRef, AppTextProps>(function AppText(
   const resolvedWeight = weight ?? cfg.weight;
 
   const composed: StyleProp<TextStyle> = [
-    { fontSize, lineHeight, fontWeight: theme.typography.weights[resolvedWeight], color: colorMap(theme, color) },
+    {
+      fontSize,
+      lineHeight,
+      // Custom fonts carry their own weight, so pick a family instead of fontWeight.
+      fontFamily:
+        variant === 'h1' || variant === 'h2' || variant === 'h3'
+          ? theme.fonts.heading
+          : theme.fonts[resolvedWeight],
+      color: colorMap(theme, color),
+    },
     align ? { textAlign: align } : null,
     style,
   ];

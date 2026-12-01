@@ -14,7 +14,11 @@ const initialState: MatchesState = { items: [], selectedId: null, status: 'idle'
 
 export const fetchMatches = createAsyncThunk<Match[], Partial<MatchFilters> | undefined>(
   'matches/fetch',
-  async (filters) => matchesApi.getMatches(filters),
+  async (filters, { getState }) => {
+    // Only students approved by an administrator may see matches.
+    const { auth } = getState() as { auth: { verification: string } };
+    return auth.verification === 'approved' ? matchesApi.getMatches(filters) : [];
+  },
 );
 
 const matchesSlice = createSlice({

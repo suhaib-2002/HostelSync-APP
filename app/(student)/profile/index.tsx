@@ -45,6 +45,7 @@ export default function ProfileTab() {
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.colors.background }]} edges={['top']}>
       <ScreenHeader
         title="Profile"
+        onBack={() => router.back()}
         right={<SOSShieldButton onPress={() => router.push('/safety/sos')} />}
       />
 
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: '#E1E3F0',
   },
   stat: { flex: 1 },
   row: { flexDirection: 'row', gap: 12 },

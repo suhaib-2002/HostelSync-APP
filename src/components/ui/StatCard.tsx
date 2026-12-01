@@ -19,8 +19,8 @@ export function StatCard({ label, value, icon }: StatCardProps) {
         styles.card,
         {
           backgroundColor: theme.colors.surface,
-          borderColor: theme.colors.border,
           borderRadius: theme.radius.lg,
+          boxShadow: theme.shadows.md.boxShadow,
         },
       ]}
     >
@@ -28,7 +28,7 @@ export function StatCard({ label, value, icon }: StatCardProps) {
         <View
           style={[
             styles.iconWrap,
-            { backgroundColor: theme.colors.primarySoft, borderRadius: theme.radius.round },
+            { backgroundColor: theme.colors.primarySoft, borderRadius: 14 },
           ]}
         >
           <Ionicons name={icon} size={18} color={theme.colors.primary} />
@@ -48,11 +48,10 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     padding: 14,
-    borderWidth: 1,
   },
   iconWrap: {
-    width: 32,
-    height: 32,
+    width: 42,
+    height: 42,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,

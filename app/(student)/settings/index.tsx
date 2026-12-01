@@ -6,16 +6,13 @@ import {
   AppText,
   Card,
   ListItem,
-  SegmentedControl,
   ToggleRow,
   Button,
 } from '@/components/ui';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   setEmailUpdates,
-  setLanguage,
   setPushEnabled,
-  type Language,
 } from '@/store/slices/settingsSlice';
 import { logout } from '@/store/slices/authSlice';
 import { useTheme } from '@/hooks/use-theme';
@@ -23,7 +20,7 @@ import { useTheme } from '@/hooks/use-theme';
 export default function Settings() {
   const theme = useTheme();
   const dispatch = useAppDispatch();
-  const { language, pushEnabled, emailUpdates } = useAppSelector((s) => s.settings);
+  const { pushEnabled, emailUpdates } = useAppSelector((s) => s.settings);
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.colors.background }]} edges={['top']}>
@@ -32,14 +29,7 @@ export default function Settings() {
         <AppText variant="label" color="muted">
           Language
         </AppText>
-        <SegmentedControl
-          value={language}
-          onChange={(value) => dispatch(setLanguage(value as Language))}
-          options={[
-            { label: 'English', value: 'en' },
-            { label: 'Urdu', value: 'ur' },
-          ]}
-        />
+        <AppText variant="bodySm">English. Urdu is planned for a later release.</AppText>
 
         <Card padded={false} style={styles.card}>
           <ToggleRow

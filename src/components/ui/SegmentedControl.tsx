@@ -31,8 +31,10 @@ export function SegmentedControl<T extends string>({
       style={[
         styles.container,
         {
-          backgroundColor: theme.colors.surfaceAlt,
-          borderRadius: theme.radius.round,
+          backgroundColor: theme.colors.surface,
+          borderWidth: 1,
+          borderColor: theme.colors.border,
+          borderRadius: 17,
           padding: theme.spacing.xs,
         },
         containerStyle,
@@ -49,11 +51,10 @@ export function SegmentedControl<T extends string>({
             style={(state) => [
               styles.segment,
               {
-                backgroundColor: selected ? theme.colors.surface : theme.colors.transparent,
-                borderRadius: theme.radius.round,
+                backgroundColor: selected ? theme.colors.primary : theme.colors.transparent,
+                borderRadius: 13,
                 paddingVertical: theme.spacing.sm,
                 paddingHorizontal: theme.spacing.md,
-                boxShadow: selected ? '0px 1px 2px 0px rgba(15, 23, 42, 0.10)' : 'none',
                 opacity: state.pressed ? 0.85 : 1,
               },
             ]}
@@ -61,7 +62,7 @@ export function SegmentedControl<T extends string>({
             <AppText
               variant="label"
               weight={selected ? 'semibold' : 'medium'}
-              color={selected ? 'primary' : 'muted'}
+              color={selected ? 'inverse' : 'default'}
             >
               {opt.label}
             </AppText>

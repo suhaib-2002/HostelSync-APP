@@ -4,7 +4,7 @@ import { mockStudents } from './students';
 export const mockMatches: Match[] = [
   {
     id: 'm1',
-    student: mockStudents[0],
+    student: mockStudents[3],
     score: 88,
     reasons: [
       { label: 'Same area', detail: 'Both in Gulberg' },

@@ -57,6 +57,7 @@ export default function Signup() {
           profileComplete: false,
           setupComplete: false,
           userName: values.fullName,
+          verification: 'not_submitted',
         }),
       );
       router.replace('/verify-otp');

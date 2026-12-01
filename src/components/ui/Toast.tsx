@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 12,
     backgroundColor: '#FFFFFF',
-    boxShadow: '0px 6px 20px -4px rgba(15, 23, 42, 0.22)',
+    boxShadow: '0px 6px 20px -4px rgba(33, 28, 84, 0.22)',
   },
   msg: {
     marginLeft: 8,

@@ -67,7 +67,7 @@ export function Input({
             borderColor,
             backgroundColor: error ? theme.colors.dangerSoft : theme.colors.surface,
             minHeight: 52,
-            borderRadius: theme.radius.md,
+            borderRadius: 15,
             paddingHorizontal: theme.spacing.md,
           },
         ]}
@@ -79,6 +79,7 @@ export function Input({
             {
               color: theme.colors.text,
               fontSize: theme.typography.sizes.base,
+              fontFamily: theme.fonts.regular,
               flex: 1,
               height: '100%',
             },

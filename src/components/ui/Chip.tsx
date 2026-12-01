@@ -67,10 +67,11 @@ export function Chip({
       : variant === 'soft'
         ? palette
         : selected
-          ? theme.colors.primarySoft
-          : theme.colors.transparent;
+          ? theme.colors.primary
+          : theme.colors.surface;
 
-  const fg = variant === 'solid' && selected ? theme.colors.textOnPrimary : theme.colors.text;
+  const fg =
+    selected && variant !== 'soft' ? theme.colors.textOnPrimary : theme.colors.text;
   const borderColor = variant === 'outline' && !selected ? theme.colors.border : border;
 
   const paddingV = size === 'sm' ? theme.spacing.xs : theme.spacing.sm;
@@ -96,7 +97,7 @@ export function Chip({
             borderColor,
             paddingVertical: paddingV,
             paddingHorizontal: paddingH,
-            borderRadius: theme.radius.round,
+            borderRadius: 14,
             borderWidth: 1,
           },
           style,
@@ -119,8 +120,9 @@ export function Chip({
           borderColor,
           paddingVertical: paddingV,
           paddingHorizontal: paddingH,
-          borderRadius: theme.radius.round,
+          borderRadius: 14,
           borderWidth: 1,
+          minHeight: size === 'sm' ? 32 : 44,
           opacity: state.pressed ? 0.8 : 1,
         },
         style,

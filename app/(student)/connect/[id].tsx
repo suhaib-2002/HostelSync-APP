@@ -3,7 +3,8 @@ import { View, StyleSheet } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { FormScreen } from '@/components/layouts/FormScreen';
 import { AppText, Button, Input, Card, Avatar, useToast } from '@/components/ui';
-import { ScoreBadge } from '@/components/matching';
+import { ScoreBadge, VerificationLock } from '@/components/matching';
+import { displayName } from '@/utils/privacy';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchMatches } from '@/store/slices/matchesSlice';
 import { matchesApi } from '@/services';
@@ -16,6 +17,7 @@ export default function Connect() {
 
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
+  const verification = useAppSelector((s) => s.auth.verification);
 
   useEffect(() => {
     dispatch(fetchMatches());
@@ -35,6 +37,14 @@ export default function Connect() {
     }
   };
 
+  if (verification !== 'approved') {
+    return (
+      <FormScreen title="Connect" onBack={() => router.back()}>
+        <VerificationLock status={verification} />
+      </FormScreen>
+    );
+  }
+
   return (
     <FormScreen
       title="Connect"
@@ -47,11 +57,10 @@ export default function Connect() {
         <Card>
           <View style={styles.row}>
             <Avatar
-              uri={match.student.avatarUrl ? { uri: match.student.avatarUrl } : undefined}
-              name={match.student.fullName}
+              name={displayName(match.student.fullName, false)}
             />
             <View style={styles.identity}>
-              <AppText variant="label">{match.student.fullName}</AppText>
+              <AppText variant="label">{displayName(match.student.fullName, false)}</AppText>
               <AppText variant="caption" color="muted">
                 {match.student.department}
               </AppText>

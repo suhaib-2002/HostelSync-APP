@@ -4,6 +4,7 @@ import { DocumentUploadCard, Button } from '@/components/ui';
 import { pickImage } from '@/utils/pickImage';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { setIdCard, setOwnershipProof, setStep } from '@/store/slices/ownerVerificationSlice';
+import { setSession } from '@/store/slices/authSlice';
 
 export default function UploadDocuments() {
   const dispatch = useAppDispatch();
@@ -18,6 +19,7 @@ export default function UploadDocuments() {
 
   const next = () => {
     dispatch(setStep(2));
+    dispatch(setSession({ verification: 'pending' }));
     router.push('/owner-setup/verification-status');
   };
 
