@@ -26,16 +26,22 @@
       "package": "com.hostelsync.app",
       "adaptiveIcon": {
         "backgroundColor": "#0D9488",
-        "foregroundImage": "./assets/adaptive-icon.png"
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
       "permissions": [
-        "CAMERA",
-        "READ_MEDIA_IMAGES",
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
-        "POST_NOTIFICATIONS"
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
       ]
+    },
+    "config": {
+      "googleMaps": {
+        "apiKey": "DummyKeyForBuild12345"
+      }
     },
     "plugins": [
       "expo-router",
@@ -61,9 +67,13 @@
       "bundler": "metro"
     },
     "extra": {
-      "router": {},
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
       "eas": {
-        "projectId": ""
+        "projectId": "c93823a2-24c9-4a09-bcc9-e5e625097448"
       }
     }
   }

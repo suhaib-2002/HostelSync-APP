@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HostelSync Admin</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+      .app { display: flex; min-height: 100vh; }
+      .sidebar { width: 220px; background: #0f766e; color: #fff; padding: 20px 12px; }
+      .sidebar h1 { font-size: 18px; margin: 0 0 20px; }
+      .nav-btn { display: block; width: 100%; text-align: left; background: transparent; border: 0; color: #ccfbf1; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-bottom: 4px; }
+      .nav-btn.active { background: #0d9488; color: #fff; font-weight: 600; }
+      .main { flex: 1; padding: 24px; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+      .tab { padding: 8px 14px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; }
+      .tab.active { background: #ccfbf1; border-color: #0d9488; color: #0f766e; font-weight: 600; }
+      table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+      th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+      th { background: #f1f5f9; font-weight: 600; }
+      .badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+      .pending { background: #fef3c7; color: #b45309; }
+      .approved { background: #dcfce7; color: #15803d; }
+      .rejected, .banned { background: #fee2e2; color: #b91c1c; }
+      .open { background: #fef3c7; color: #b45309; }
+      .resolved { background: #dcfce7; color: #15803d; }
+      .active { background: #dcfce7; color: #15803d; }
+      button.action { border: 1px solid #0d9488; background: #fff; color: #0f766e; border-radius: 8px; padding: 6px 12px; cursor: pointer; margin-right: 6px; font-size: 13px; }
+      button.action.danger { border-color: #dc2626; color: #dc2626; }
+      .login { max-width: 360px; margin: 12vh auto; background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(15,23,42,.12); }
+      .login h1 { color: #0d9488; margin-top: 0; }
+      .login input { width: 100%; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin: 8px 0 16px; font-size: 14px; }
+      .login button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #0d9488; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+      .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: flex; align-items: center; justify-content: center; }
+      .modal { background: #fff; padding: 24px; border-radius: 16px; width: 360px; }
+      .modal h3 { margin-top: 0; }
+      .row { display: flex; gap: 8px; margin-top: 16px; }
+      .row button { flex: 1; padding: 10px; border-radius: 8px; border: 0; cursor: pointer; font-weight: 600; }
+      .btn-danger { background: #dc2626; color: #fff; }
+      .btn-ghost { background: #f1f5f9; color: #0f172a; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const { useState } = React;
+
+      const seed = {
+        students: [
+          { id: 's1', name: 'Ayesha Khan', dept: 'Computer Science', date: '2026-11-10', status: 'pending' },
+          { id: 's3', name: 'Sara Malik', dept: 'Business Admin', date: '2026-11-12', status: 'pending' },
+        ],
+        owners: [
+          { id: 'o2', name: 'Omar Farooq', business: 'CityView Apartments', city: 'Lahore', status: 'pending' },
+        ],
+        reports: [
+          { id: 'rp1', target: 'Listing #12', reason: 'Fake listing', status: 'open' },
+          { id: 'rp2', target: 'User: Bilal', reason: 'Harassment', status: 'open' },
+        ],
+        listings: [
+          { id: 'l1', title: 'Palm Court — 3-bed', owner: 'Hassan Raza', status: 'pending' },
+          { id: 'l2', title: 'CityView Shared Flat', owner: 'Omar Farooq', status: 'pending' },
+        ],
+        users: [
+          { id: 'u1', name: 'Ayesha Khan', role: 'student', status: 'active' },
+          { id: 'u2', name: 'Bilal Ahmed', role: 'student', status: 'active' },
+          { id: 'u3', name: 'Hassan Raza', role: 'owner', status: 'active' },
+        ],
+      };
+
+      function Badge({ status }) {
+        return <span className={'badge ' + status}>{status}</span>;
+      }
+
+      function App() {
+        const [loggedIn, setLoggedIn] = useState(false);
+        const [email, setEmail] = useState('');
+        const [password, setPassword] = useState('');
+        const [tab, setTab] = useState('verification');
+        const [verifyTab, setVerifyTab] = useState('students');
+        const [data, setData] = useState(seed);
+        const [banTarget, setBanTarget] = useState(null);
+
+        const setStatus = (group, id, status) =>
+          setData((prev) => ({
+            ...prev,
+            [group]: prev[group].map((row) => (row.id === id ? { ...row, status } : row)),
+          }));
+
+        const logout = () => {
+          setLoggedIn(false);
+          setEmail('');
+          setPassword('');
+        };
+
+        if (!loggedIn) {
+          return (
+            <div className="login">
+              <h1>HostelSync Admin</h1>
+              <p style={{ color: '#64748b', fontSize: 14 }}>Sign in to moderate HostelSync.</p>
+              <input placeholder="admin@hostelsync.app" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button disabled={!email || !password} onClick={() => setLoggedIn(true)}>Log in</button>
+            </div>
+          );
+        }
+
+        const pendingCount =
+          data.students.filter((s) => s.status === 'pending').length +
+          data.owners.filter((o) => o.status === 'pending').length;
+
+        return (
+          <div className="app">
+            <aside className="sidebar">
+              <h1>HostelSync</h1>
+              <button className={'nav-btn ' + (tab === 'verification' ? 'active' : '')} onClick={() => setTab('verification')}>
+                Verification {pendingCount ? '(' + pendingCount + ')' : ''}
+              </button>
+              <button className={'nav-btn ' + (tab === 'reports' ? 'active' : '')} onClick={() => setTab('reports')}>Reports</button>
+              <button className={'nav-btn ' + (tab === 'listings' ? 'active' : '')} onClick={() => setTab('listings')}>Listings</button>
+              <button className={'nav-btn ' + (tab === 'users' ? 'active' : '')} onClick={() => setTab('users')}>Users</button>
+              <button className="nav-btn" style={{ marginTop: 24 }} onClick={logout}>Log out</button>
+            </aside>
+
+            <main className="main">
+              {tab === 'verification' && (
+                <>
+                  <div className="tabs">
+                    <button className={'tab ' + (verifyTab === 'students' ? 'active' : '')} onClick={() => setVerifyTab('students')}>Students</button>
+                    <button className={'tab ' + (verifyTab === 'owners' ? 'active' : '')} onClick={() => setVerifyTab('owners')}>Owners</button>
+                  </div>
+                  {verifyTab === 'students' ? (
+                    <table>
+                      <thead><tr><th>Name</th><th>Department</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead>
+                      <tbody>
+                        {data.students.map((s) => (
+                          <tr key={s.id}>
+                            <td>{s.name}</td><td>{s.dept}</td><td>{s.date}</td><td><Badge status={s.status} /></td>
+                            <td>
+                              {s.status === 'pending' ? (
+                                <>
+                                  <button className="action" onClick={() => setStatus('students', s.id, 'approved')}>Approve</button>
+                                  <button className="action danger" onClick={() => setStatus('students', s.id, 'rejected')}>Reject</button>
+                                </>
+                              ) : '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <table>
+                      <thead><tr><th>Name</th><th>Business</th><th>City</th><th>Status</th><th>Action</th></tr></thead>
+                      <tbody>
+                        {data.owners.map((o) => (
+                          <tr key={o.id}>
+                            <td>{o.name}</td><td>{o.business}</td><td>{o.city}</td><td><Badge status={o.status} /></td>
+                            <td>
+                              {o.status === 'pending' ? (
+                                <>
+                                  <button className="action" onClick={() => setStatus('owners', o.id, 'approved')}>Approve</button>
+                                  <button className="action danger" onClick={() => setStatus('owners', o.id, 'rejected')}>Reject</button>
+                                </>
+                              ) : '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </>
+              )}
+
+              {tab === 'reports' && (
+                <table>
+                  <thead><tr><th>Target</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    {data.reports.map((r) => (
+                      <tr key={r.id}>
+                        <td>{r.target}</td><td>{r.reason}</td><td><Badge status={r.status} /></td>
+                        <td>
+                          {r.status === 'open' ? (
+                            <>
+                              <button className="action" onClick={() => setStatus('reports', r.id, 'resolved')}>Resolve</button>
+                              <button className="action danger" onClick={() => setStatus('reports', r.id, 'dismissed')}>Dismiss</button>
+                            </>
+                          ) : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+
+              {tab === 'listings' && (
+                <table>
+                  <thead><tr><th>Listing</th><th>Owner</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    {data.listings.map((l) => (
+                      <tr key={l.id}>
+                        <td>{l.title}</td><td>{l.owner}</td><td><Badge status={l.status} /></td>
+                        <td>
+                          {l.status === 'pending' ? (
+                            <>
+                              <button className="action" onClick={() => setStatus('listings', l.id, 'approved')}>Approve</button>
+                              <button className="action danger" onClick={() => setStatus('listings', l.id, 'removed')}>Remove</button>
+                            </>
+                          ) : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+
+              {tab === 'users' && (
+                <table>
+                  <thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    {data.users.map((u) => (
+                      <tr key={u.id}>
+                        <td>{u.name}</td><td>{u.role}</td><td><Badge status={u.status} /></td>
+                        <td>
+                          {u.status === 'active' ? (
+                            <button className="action danger" onClick={() => setBanTarget(u.id)}>Ban</button>
+                          ) : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </main>
+
+            {banTarget && (
+              <div className="modal-bg">
+                <div className="modal">
+                  <h3>Ban user?</h3>
+                  <p style={{ color: '#64748b', fontSize: 14 }}>This user will lose access immediately.</p>
+                  <div className="row">
+                    <button className="btn-ghost" onClick={() => setBanTarget(null)}>Cancel</button>
+                    <button className="btn-danger" onClick={() => { setStatus('users', banTarget, 'banned'); setBanTarget(null); }}>Confirm ban</button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>

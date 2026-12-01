@@ -1,46 +1,13 @@
-node_modules/
+﻿node_modules/
 .expo/
-dist/
-web-build/
-expo-env.d.ts
-
-# Native
-.kotlin/
-*.orig.*
+.claude/
+android/.gradle/
+android/build/
+android/app/build/
 *.jks
 *.p8
 *.p12
 *.key
 *.mobileprovision
-
-# Metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macOS
-.DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
-# generated native folders
-/ios
-/android
-
-# editor
-.vscode/
-.idea/
-
-# logs
-*.log
-
-# OS
-Thumbs.db
+*.orig.*
+.env

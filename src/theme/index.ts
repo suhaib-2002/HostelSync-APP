@@ -38,10 +38,13 @@ export const colors = {
   danger: '#DC2626',
   dangerSoft: '#FEE2E2',
 
-  // Match-score scale
+  // Match-score scale (>=80 green, 60-79 amber, <60 orange)
   scoreHigh: '#16A34A', // >= 80
+  scoreHighSoft: '#DCFCE7',
   scoreMid: '#F59E0B', // 60 - 79
+  scoreMidSoft: '#FEF3C7',
   scoreLow: '#EA580C', // < 60
+  scoreLowSoft: '#FFEDD5',
 
   // Misc
   white: '#FFFFFF',
